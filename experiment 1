@@ -1,0 +1,65 @@
+Experiment 1.1
+# Problem -leetcode 217 (contains duplicate)
+AIM- Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
+
+ALGORITHM-
+Start
+Read the input array nums.
+Sort the array in ascending order.
+Traverse the array from index 1 to len(nums) - 1.
+Compare the current element nums[i] with the previous element nums[i - 1].
+If both elements are equal:
+Return True (duplicate found).
+If the loop finishes without finding any duplicate:
+Return False (all elements are distinct).
+End
+
+CODE-
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        sort(nums.begin(),nums.end());
+        for(int i=1;i<nums.size();i++){
+            if(nums[i]==nums[i-1])
+            return true;
+        }
+        return false;   
+    }
+};
+
+
+EXPERIMENT 1.2 (leetcode-219)
+
+AIM- Given an integer array nums and an integer k, return true if there are two distinct indices i and j in the array such that nums[i] == nums[j] and abs(i - j) <= k.
+
+ALGORITHM- Start
+2. Read the input array nums and integer k.
+3. Create an empty dictionary d.
+4. Traverse the array from index 0 to len(nums) - 1.
+5. Check if the current element nums[i] already exists in the dictionary.
+6. If it exists:
+   Calculate the distance between the current index and the previous index: i - d[nums[i]].
+   If the distance is less than or equal to k, return True.
+7. Store or update the current element and its index in the dictionary:
+   d[nums[i]] = i
+8. Repeat Steps 5–7 for all elements.
+9. If no nearby duplicate is found after completing the loop, return False.
+
+
+
+CODE-
+class Solution {
+public:
+    bool containsNearbyDuplicate(vector<int>& nums, int k) {
+        unordered_map<int,int>mp;
+        
+        for(int i=0;i<nums.size();i++){
+            if (mp.find(nums[i]) != mp.end() && i - mp[nums[i]] <= k) {
+    return true;
+}
+        
+            mp[nums[i]]=i;
+        }
+        return false;
+    }
+};
